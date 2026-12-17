@@ -1,2 +1,41 @@
 # To-Do-List-Application
-A simple To-Do List Application developed using Python. It allows users to add, view, and remove tasks easily. This project uses basic Python concepts like lists, loops, conditional statements, and user input.
+
+tasks = []
+
+while True:
+    print("\n===== TO-DO LIST =====")
+    print("1. Add Task")
+    print("2. View Tasks")
+    print("3. Remove Task")
+    print("4. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        task = input("Enter a task: ")
+        tasks.append(task)
+        print("Task added successfully!")
+
+    elif choice == "2":
+        if len(tasks) == 0:
+            print("No tasks available.")
+        else:
+            print("\nYour Tasks:")
+            for i, task in enumerate(tasks, start=1):
+                print(i, ".", task)
+
+    elif choice == "3":
+        task = input("Enter task to remove: ")
+        if task in tasks:
+            tasks.remove(task)
+            print("Task removed successfully!")
+        else:
+            print("Task not found.")
+
+    elif choice == "4":
+        print("Thank you!")
+        break
+
+    else:
+        print("Invalid choice!")
+
